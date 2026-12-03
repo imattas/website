@@ -60,6 +60,13 @@ const featuredItems = [
       )}
     </section>
 
+    <section class="border-b border-border py-8 sm:py-10" aria-labelledby="contributed-projects-title">
+      <div class="mb-6">
+        <h2 id="contributed-projects-title" class="text-2xl font-semibold">Projects I’ve Contributed To</h2>
+      </div>
+      <ContributedProjectBadges />
+    </section>
+
     <section class="py-8 sm:py-10" aria-labelledby="projects-title">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -75,13 +82,6 @@ const featuredItems = [
           </li>
         ))}
       </ul>
-    </section>
-
-    <section class="border-t border-border py-8 sm:py-10" aria-labelledby="contributed-projects-title">
-      <div class="mb-6">
-        <h2 id="contributed-projects-title" class="text-2xl font-semibold">Projects I’ve Contributed To</h2>
-      </div>
-      <ContributedProjectBadges />
     </section>
   </main>
   <Footer />
