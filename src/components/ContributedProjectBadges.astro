@@ -1,10 +1,10 @@
 ---
 const contributions = [
-  { name: "PHP", color: "777BB4", logo: "php" },
-  { name: "Ruby", color: "CC342D", logo: "ruby" },
-  { name: "Ruby on Rails", color: "D30001", logo: "rubyonrails" },
-  { name: "Redis", color: "FF4438", logo: "redis" },
-  { name: "cURL", color: "073551", logo: "curl" },
+  { name: "PHP", color: "777BB4", icon: "/icons/contributions/php.svg" },
+  { name: "Ruby", color: "CC342D", icon: "/icons/contributions/ruby.svg" },
+  { name: "Ruby on Rails", color: "D30001", icon: "/icons/contributions/rubyonrails.svg" },
+  { name: "Redis", color: "FF4438", icon: "/icons/contributions/redis.svg" },
+  { name: "cURL", color: "073551", icon: "/icons/contributions/curl.svg" },
 ];
 
 ---
@@ -13,18 +13,20 @@ const contributions = [
   {contributions.map(contribution => (
     <li>
       <div
-        class="flex h-10 w-[170px] items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-white"
+        class="flex h-10 w-[170px] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white"
         style={`background-color: #${contribution.color}`}
         aria-label={`${contribution.name} project contribution`}
       >
-        <img
-          src={`https://cdn.simpleicons.org/${contribution.logo}/ffffff`}
-          alt=""
-          aria-hidden="true"
-          class="h-5 w-5 shrink-0 object-contain"
-          loading="lazy"
-        />
-        <span>{contribution.name}</span>
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+          <img
+            src={contribution.icon}
+            alt=""
+            aria-hidden="true"
+            class="mx-0 h-5 w-5 shrink-0 border-0 object-contain"
+            loading="lazy"
+          />
+        </span>
+        <span class="leading-none">{contribution.name}</span>
       </div>
     </li>
   ))}
