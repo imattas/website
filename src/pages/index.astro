@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
+import ContributedProjectBadges from "@/components/ContributedProjectBadges.astro";
 import { projects } from "@/data/projects";
 import { getCollection } from "astro:content";
 import Datetime from "@/components/Datetime.astro";
@@ -10,9 +11,6 @@ import { getPath } from "@/utils/getPath";
 import getSortedPosts from "@/utils/getSortedPosts";
 
 const posts = getSortedPosts(await getCollection("blog"));
-const research = (await getCollection("research", ({ data }) => data.status === "release")).sort(
-  (a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf()
-);
 const featuredItems = [
   ...posts.map(post => ({
     title: post.data.title,
@@ -20,13 +18,6 @@ const featuredItems = [
     pubDatetime: post.data.pubDatetime,
     href: getPath(post.id, post.filePath),
     type: "Post",
-  })),
-  ...research.map(item => ({
-    title: item.data.title,
-    description: item.data.description,
-    pubDatetime: item.data.pubDatetime,
-    href: `/research/${item.id}/`,
-    type: item.data.type ?? "Research",
   })),
 ]
   .sort((a, b) => b.pubDatetime.valueOf() - a.pubDatetime.valueOf())
@@ -65,7 +56,7 @@ const featuredItems = [
           ))}
         </ul>
       ) : (
-        <p class="text-foreground/70">New posts and research will be featured here.</p>
+        <p class="text-foreground/70">New posts will be featured here.</p>
       )}
     </section>
 
@@ -84,6 +75,13 @@ const featuredItems = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="border-t border-border py-8 sm:py-10" aria-labelledby="contributed-projects-title">
+      <div class="mb-6">
+        <h2 id="contributed-projects-title" class="text-2xl font-semibold">Projects I’ve Contributed To</h2>
+      </div>
+      <ContributedProjectBadges />
     </section>
   </main>
   <Footer />

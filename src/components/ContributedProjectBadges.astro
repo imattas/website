@@ -1,0 +1,31 @@
+---
+const contributions = [
+  { name: "PHP", color: "777BB4", logo: "php" },
+  { name: "Ruby", color: "CC342D", logo: "ruby" },
+  { name: "Ruby on Rails", color: "D30001", logo: "rubyonrails" },
+  { name: "Redis", color: "FF4438", logo: "redis" },
+  { name: "cURL", color: "073551", logo: "curl" },
+];
+
+---
+
+<ul class="flex list-none flex-wrap gap-3 p-0" aria-label="Projects contributed to">
+  {contributions.map(contribution => (
+    <li>
+      <div
+        class="flex h-10 w-[170px] items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-white"
+        style={`background-color: #${contribution.color}`}
+        aria-label={`${contribution.name} project contribution`}
+      >
+        <img
+          src={`https://cdn.simpleicons.org/${contribution.logo}/ffffff`}
+          alt=""
+          aria-hidden="true"
+          class="h-5 w-5 shrink-0 object-contain"
+          loading="lazy"
+        />
+        <span>{contribution.name}</span>
+      </div>
+    </li>
+  ))}
+</ul>

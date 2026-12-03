@@ -5,6 +5,7 @@ import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Tables from "@/components/Tables.astro";
 import { SITE } from "@/config";
+import ContributedProjectBadges from "@/components/ContributedProjectBadges.astro";
 
 const ctfResults = [
   { competition: "THEM?!CTF 2026", date: "2026-05-29", placement: "🥇 1st", placeOrder: 1, featured: true },
@@ -38,6 +39,9 @@ const ctfResults = [
 
       <h2>Programming Languages</h2>
       <p>Rust, C, C++, Assembly, Python, JavaScript, TypeScript, Java, and C#.</p>
+
+      <h2>Projects I’ve Contributed To</h2>
+      <div class="not-prose"><ContributedProjectBadges /></div>
 
       <h2>CTF Results</h2>
       <Tables results={ctfResults} />
