@@ -32,12 +32,13 @@ html[data-theme="dark"] {
 @layer base {
   * {
     @apply border-border outline-accent/75;
-    scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-width: none;
   }
   html {
-    @apply overflow-y-scroll scroll-smooth;
-    scrollbar-gutter: stable;
+    @apply scroll-smooth;
+  }
+  *::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
