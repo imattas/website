@@ -25,23 +25,23 @@ const featuredItems = [
 ---
 
 <Layout
-  title="Ian Mattas | Exploit Developer and Security Researcher"
-  description="Ian Mattas is an exploit developer and security researcher focused on reverse engineering, binary exploitation, malware analysis, and CTFs."
+  title="Ian Mattas | Security Researcher and Developer"
+  description="Ian Mattas is a security researcher and developer focused on reverse engineering, binary exploitation, and vulnerability research."
   schemaType="WebSite"
 >
   <Header />
   <main id="main-content" class="app-layout">
-    <section class="border-b border-border pt-8 pb-6">
+    <section class="border-b border-border pt-7 pb-5">
       <p class="mb-3 text-sm uppercase tracking-[0.18em] text-accent">Reverse Engineer · Security Researcher</p>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">Ian Mattas</h1>
-      <p class="max-w-2xl text-lg leading-8 text-foreground/80">
-        I’m a high school developer and aspiring red teamer from Ohio, five years into reverse engineering. I lead <a class="text-accent underline underline-offset-4" href="https://idktheflag.sh" target="_blank" rel="noreferrer">idktheflag</a>. My work focuses on reverse engineering, binary exploitation, malware analysis, binary obfuscation, symbolic execution, and cryptography.
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-6 sm:text-5xl">Ian Mattas</h1>
+      <p class="max-w-2xl text-lg leading-7 text-foreground/80">
+        I’m a security researcher and developer focused on reverse engineering, binary exploitation, and vulnerability research. I’m a captain of <a class="text-accent underline underline-offset-4" href="https://idktheflag.sh" target="_blank" rel="noreferrer">idktheflag</a>, a competitive CTF team, and contribute to open-source software through security research and development.
       </p>
       <div class="mt-4"><Socials /></div>
     </section>
 
-    <section class="border-b border-border py-8 sm:py-10" aria-labelledby="featured-title">
-      <div class="mb-6">
+    <section class="border-b border-border py-7 sm:py-8" aria-labelledby="featured-title">
+      <div class="mb-5">
         <h2 id="featured-title" class="text-2xl font-semibold">Featured</h2>
       </div>
       {featuredItems.length > 0 ? (
@@ -60,15 +60,15 @@ const featuredItems = [
       )}
     </section>
 
-    <section class="border-b border-border py-8 sm:py-10" aria-labelledby="contributed-projects-title">
-      <div class="mb-6">
+    <section class="border-b border-border py-7 sm:py-8" aria-labelledby="contributed-projects-title">
+      <div class="mb-5">
         <h2 id="contributed-projects-title" class="text-2xl font-semibold">Contributions</h2>
       </div>
       <ContributedProjectBadges />
     </section>
 
-    <section class="py-8 sm:py-10" aria-labelledby="projects-title">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <section class="py-7 sm:py-8" aria-labelledby="projects-title">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="projects-title" class="mt-1 text-2xl font-semibold">Projects</h2>
         </div>
@@ -76,7 +76,7 @@ const featuredItems = [
       </div>
       <ul class="grid gap-4 sm:grid-cols-2">
         {projects.slice(0, 4).map(project => (
-          <li class="rounded-lg border border-border p-5 transition-colors hover:border-accent/70">
+          <li class="rounded-lg border border-border bg-muted p-4 transition-colors hover:border-accent/70">
             <h3 class="mb-2 text-lg font-semibold"><a class="text-accent underline-offset-4 hover:underline" href={project.link} target="_blank" rel="noreferrer">{project.title}</a></h3>
             <p class="text-sm leading-6 text-foreground/80">{project.description}</p>
           </li>
