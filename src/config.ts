@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://ianmattas.com",
   author: "Ian Mattas",
   profile: "https://ianmattas.com",
-  desc: "Ian Mattas - cybersecurity student, CTF player, and security researcher writing about exploitation and OSINT.",
+  desc: "Ian Mattas - security researcher, developer, and CTF player focused on reverse engineering and vulnerability research.",
   title: "Ian Mattas",
   ogImage: "",
   lightAndDarkMode: false,
