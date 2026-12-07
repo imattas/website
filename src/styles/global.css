@@ -5,19 +5,19 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #161717;
-  --accent: #617bff;
-  --foreground: #eaedf3;
-  --muted: #0c0e4f;
-  --border: #303f8a;
+  --background: #101114;
+  --accent: #8295ff;
+  --foreground: #e8eaf0;
+  --muted: #191b20;
+  --border: #292c34;
 }
 
 html[data-theme="dark"] {
-  --background: #161717;
-  --accent: #617bff;
-  --foreground: #eaedf3;
-  --muted: #0c0e4f;
-  --border: #303f8a;
+  --background: #101114;
+  --accent: #8295ff;
+  --foreground: #e8eaf0;
+  --muted: #191b20;
+  --border: #292c34;
 }
 
 @theme inline {
@@ -62,7 +62,7 @@ html[data-theme="dark"] {
 }
 
 @utility list-row {
-  @apply my-0 border-b border-border py-5 last:border-b-0;
+  @apply my-0 border-b border-border py-4 last:border-b-0;
 }
 
 .active-nav {
