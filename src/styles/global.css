@@ -41,7 +41,11 @@ html[data-theme="dark"] {
     display: none;
   }
   body {
-    @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
+    @apply flex min-h-svh flex-col bg-background font-app text-foreground;
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--background);
   }
   a,
   button {
