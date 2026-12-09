@@ -25,10 +25,11 @@ The strongest concrete case was MNT4-126, a 126-bit pairing-friendly curve with 
 
 ## The public-key-only question
 
-For an elliptic-curve Diffie–Hellman encryption setup, let G be a base point of prime order n. The recipient publishes Q = [d]G, where d is the private scalar. The sender publishes an ephemeral point R = [k]G. Both sides derive the same shared point:
+For an elliptic-curve Diffie–Hellman encryption setup, let $G$ be a base point of prime order $n$. The recipient publishes $Q = [d]G$, where $d$ is the private scalar. The sender publishes an ephemeral point $R = [k]G$. Both sides derive the same shared point:
 
-- recipient: [d]R = [dk]G
-- sender: [k]Q = [kd]G
+$$
+[d]R = [k]Q = [dk]G
+$$
 
 An ECIES-style scheme derives a symmetric key from that shared point and uses it to encrypt and authenticate the payload. An attacker who knows G, Q, R, and the ciphertext can try to recover d, recover k, compute the shared point by another route, or exploit a flaw in the curve, implementation, randomness, or key derivation.
 
@@ -38,11 +39,11 @@ This report focuses on the mathematical public-key-only problem. It does not ass
 
 ## Why an ECDLP solve does not automatically mean “ECC is broken”
 
-The generic ECDLP asks for d given G and Q = [d]G. For an ordinary prime-order group of size n, generic algorithms such as Pollard rho require work on the order of the square root of n. For a 256-bit prime-order group, that is roughly 2^128 group operations. An algorithm that is better in an asymptotic sense can still be useless at that size if its constants and memory requirements are enormous.
+The generic ECDLP asks for $d$ given $G$ and $Q = [d]G$. For an ordinary prime-order group of size $n$, generic algorithms such as Pollard rho require work on the order of $\sqrt{n}$. For a 256-bit prime-order group, that is roughly $2^{128}$ group operations. An algorithm that is better in an asymptotic sense can still be useless at that size if its constants and memory requirements are enormous.
 
-There are curve-specific exceptions. In the MOV reduction, a bilinear pairing maps a curve logarithm into a logarithm in a finite-field multiplicative group. If the subgroup order divides p^k - 1 for a suitably small k, the resulting field can be small enough for index-calculus methods to help. That is a property of the curve parameters and embedding degree, not a universal method for arbitrary curves. The original MOV work and standard treatments describe this reduction; the key question for a particular curve is the cost of the resulting finite-field logarithm.
+There are curve-specific exceptions. In the MOV reduction, a bilinear pairing maps a curve logarithm into a logarithm in a finite-field multiplicative group. If the subgroup order $n$ divides $p^k - 1$ for a suitably small $k$, the resulting field can be small enough for index-calculus methods to help. That is a property of the curve parameters and embedding degree, not a universal method for arbitrary curves. The original MOV work and standard treatments describe this reduction; the key question for a particular curve is the cost of the resulting finite-field logarithm.
 
-MNT4-126 is deliberately pairing-friendly. In the tested parameters, the subgroup order has embedding degree four, so the pairing transfers the curve problem to a discrete logarithm in a 503-bit extension field. This is a real reduction, but the extension-field logarithm still requires substantial computation.
+MNT4-126 is deliberately pairing-friendly. In the tested parameters, the subgroup order has embedding degree four, so the pairing transfers the curve problem to a discrete logarithm in a 503-bit extension field $\mathbb{F}_{p^4}$. This is a real reduction, but the extension-field logarithm still requires substantial computation.
 
 ## The public MNT4-126 solve claim
 
@@ -58,7 +59,9 @@ I generated a public-only ECIES fixture on MNT4-126. The fixture contains the cu
 
 Using the public pairing reduction, I constructed a finite-field instance of the form:
 
-    base_g^d = target_z in F_(p^4)*
+$$
+g_{\mathrm{base}}^d = z_{\mathrm{target}} \quad\text{in } \mathbb{F}_{p^4}^{*}
+$$
 
 where the unknown exponent d is the recipient scalar. The local checks verified the extension-field representation, embedding degree, subgroup membership, pairing properties, and equality of the reduction target with the required relation. These checks confirm that the reduction is wired correctly; they are not a solution to the field logarithm.
 
