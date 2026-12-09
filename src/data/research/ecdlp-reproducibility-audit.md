@@ -130,5 +130,5 @@ Combining weak clues is a sound research strategy only when the clues are measur
 - [Verified proof #2787 and offline verification bundle](https://ecdlp.live/proof/2787)
 - [Menezes, Okamoto, and Vanstone, “Reducing elliptic curve logarithms to logarithms in a finite field” (1993)](https://doi.org/10.1109/18.259647)
 - [Menezes, Okamoto, and Vanstone, STOC paper (1991)](https://doi.org/10.1145/103418.103434)
-- [Oisin Robinson, exTNFS higher-dimensional sieving research software](https://github.com/oisinrobinson/latsieve)
+- [Oisin Robinson, exTNFS higher-dimensional sieving research software](https://github.com/oisinresearch/latsieve)
 - [IETF RFC 9380: Hashing to Elliptic Curves](https://www.rfc-editor.org/rfc/rfc9380)
