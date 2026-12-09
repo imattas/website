@@ -105,6 +105,10 @@
     .katex-display > .katex {
       @apply min-w-max;
     }
+
+    .katex {
+      @apply text-foreground;
+    }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
