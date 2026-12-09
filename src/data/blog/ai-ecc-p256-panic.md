@@ -32,6 +32,8 @@ In cryptography, “broken” can mean very different things. It might mean an a
 
 P-256 is a widely used elliptic curve. It helps with tasks such as establishing secure connections and verifying digital signatures. Because the announcements do not name the affected cryptography, people are trying to infer the answer from the surrounding government guidance and migration recommendations.
 
+At the mathematical level, a public key is often written $Q = [d]G$: $G$ is a public base point, $d$ is the private scalar, and $Q$ is the public point derived from it. The security question is whether an attacker can recover $d$ from $G$ and $Q$ at realistic cost.
+
 One prominent theory is that some 256-bit elliptic curve systems, including P-256, may have become weaker than previously believed. Bruce Schneier relayed an unnamed source saying P-256 was “broken,” while also saying he did not know the details. The word “broken” needs context: cryptographers may use it for a major theoretical improvement even when no practical key recovery is possible.
 
 That report is worth knowing about, but it is not a public technical demonstration. The companies’ joint statement does not identify P-256, and no public attack details establish that P-256 keys can be recovered in practice.
