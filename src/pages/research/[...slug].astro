@@ -6,6 +6,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Datetime from "@/components/Datetime.astro";
+import BackToTopButton from "@/components/BackToTopButton.astro";
 import { SITE } from "@/config";
 
 export const getStaticPaths = (async () => {
@@ -45,11 +46,76 @@ const socialImage = typeof ogImage === "string" ? ogImage : ogImage?.src;
           {type ?? "Research"}{identifier && ` · ${identifier}`}
         </p>
         <div class="my-2"><Datetime {pubDatetime} /></div>
-        <article class="app-prose mt-8 w-full max-w-app">
+        <article id="research-article" class="app-prose mt-8 w-full max-w-app">
           <Content />
         </article>
       </>
     )}
   </main>
+  {status !== "soon" && <BackToTopButton />}
   <Footer />
 </Layout>
+
+<script is:inline data-astro-rerun>
+  function addHeadingLinks() {
+    const headings = Array.from(document.querySelectorAll("#research-article h2, #research-article h3, #research-article h4, #research-article h5, #research-article h6"));
+    for (const heading of headings) {
+      if (!heading.id || heading.querySelector(".heading-link")) continue;
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className = "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = `#${heading.id}`;
+      link.setAttribute("aria-label", `Link to ${heading.textContent?.trim() ?? "section"}`);
+      const marker = document.createElement("span");
+      marker.setAttribute("aria-hidden", "true");
+      marker.textContent = "#";
+      link.appendChild(marker);
+      heading.appendChild(link);
+    }
+  }
+
+  function attachCopyButtons() {
+    for (const block of document.querySelectorAll("#research-article pre")) {
+      if (block.querySelector(".copy-code")) continue;
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+      const button = document.createElement("button");
+      button.className = "copy-code absolute end-3 -top-3 rounded border border-muted bg-muted px-2 py-1 text-xs font-medium leading-4 text-foreground";
+      button.textContent = "Copy";
+      block.setAttribute("tabindex", "0");
+      block.appendChild(button);
+      block.parentNode?.insertBefore(wrapper, block);
+      wrapper.appendChild(block);
+      button.addEventListener("click", async () => {
+        const code = block.querySelector("code")?.innerText ?? "";
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied";
+        setTimeout(() => (button.textContent = "Copy"), 700);
+      });
+    }
+  }
+
+  function createProgressBar() {
+    if (document.querySelector(".progress-container")) return;
+    const container = document.createElement("div");
+    container.className = "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+    const bar = document.createElement("div");
+    bar.className = "progress-bar h-1 w-0 bg-accent";
+    bar.id = "research-reading-progress";
+    container.appendChild(bar);
+    document.body.appendChild(container);
+
+    const update = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    };
+    document.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  addHeadingLinks();
+  attachCopyButtons();
+  createProgressBar();
+</script>
