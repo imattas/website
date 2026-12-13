@@ -3,93 +3,123 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
-import ContributedProjectBadges from "@/components/ContributedProjectBadges.astro";
 import { projects } from "@/data/projects";
 import { getCollection } from "astro:content";
 import Datetime from "@/components/Datetime.astro";
 import { getPath } from "@/utils/getPath";
 import getSortedPosts from "@/utils/getSortedPosts";
 
-const posts = getSortedPosts(await getCollection("blog"));
-const research = await getCollection("research", ({ data }) => data.status !== "draft");
-const featuredItems = [
-  ...posts.map(post => ({
-    title: post.data.title,
-    description: post.data.description,
-    pubDatetime: post.data.pubDatetime,
-    href: getPath(post.id, post.filePath),
-    type: "Post",
-  })),
-  ...research.map(entry => ({
-    title: entry.data.title,
-    description: entry.data.description,
-    pubDatetime: entry.data.pubDatetime,
-    href: `/research/${entry.id}/`,
-    type: entry.data.status === "soon" ? "Research preview" : entry.data.type ?? "Research",
-  })),
-]
-  .sort((a, b) => b.pubDatetime.valueOf() - a.pubDatetime.valueOf())
+const posts = getSortedPosts(await getCollection("blog")).slice(0, 3);
+const research = (await getCollection("research", ({ data }) => data.status !== "draft"))
+  .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf())
   .slice(0, 3);
 ---
 
 <Layout
   title="Ian Mattas | Security Researcher and Developer"
-  description="Ian Mattas is a security researcher and developer focused on reverse engineering, binary exploitation, and vulnerability research."
+  description="Security research, reverse engineering, and software projects by Ian Mattas."
   schemaType="WebSite"
 >
   <Header />
-  <main id="main-content" class="app-layout">
-    <section class="border-b border-border pt-7 pb-5">
-      <p class="mb-3 text-sm uppercase tracking-[0.18em] text-accent">Reverse Engineer · Security Researcher</p>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-6 sm:text-5xl">Ian Mattas</h1>
-      <p class="max-w-2xl text-lg leading-7 text-foreground/80">
-        I’m a security researcher and developer focused on reverse engineering, binary exploitation, and vulnerability research. I’m a captain of <a class="text-accent underline underline-offset-4" href="https://idktheflag.sh" target="_blank" rel="noreferrer">idktheflag</a>, a competitive CTF team, and contribute to open-source software through security research and development.
-      </p>
-      <div class="mt-4"><Socials /></div>
-    </section>
-
-    <section class="border-b border-border py-7 sm:py-8" aria-labelledby="featured-title">
-      <div class="mb-5">
-        <h2 id="featured-title" class="text-2xl font-semibold">Featured</h2>
-      </div>
-      {featuredItems.length > 0 ? (
-        <ul>
-          {featuredItems.map(item => (
-            <li class="list-row">
-              <p class="mb-1 text-xs uppercase tracking-wide text-foreground/60">{item.type}</p>
-              <h3 class="text-lg font-medium"><a class="text-accent underline-offset-4 hover:underline" href={item.href}>{item.title}</a></h3>
-              <Datetime pubDatetime={item.pubDatetime} />
-              <p>{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="text-foreground/70">New posts and research will be featured here.</p>
-      )}
-    </section>
-
-    <section class="border-b border-border py-7 sm:py-8" aria-labelledby="contributed-projects-title">
-      <div class="mb-5">
-        <h2 id="contributed-projects-title" class="text-2xl font-semibold">Contributions</h2>
-      </div>
-      <ContributedProjectBadges />
-    </section>
-
-    <section class="py-7 sm:py-8" aria-labelledby="projects-title">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="projects-title" class="mt-1 text-2xl font-semibold">Projects</h2>
+  <main id="main-content" class="site-frame">
+    <section class="profile-hero">
+      <div class="profile-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Independent security research</p>
+        <h1>Ian Mattas<span class="hero-period">.</span></h1>
+        <p class="hero-summary">
+          I investigate how software breaks, document what I learn, and build tools for the next investigation.
+          My work centers on reverse engineering, vulnerability research, and systems development.
+        </p>
+        <div class="hero-links">
+          <a class="primary-link" href="/research/">Explore research <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
         </div>
-        <a class="text-accent underline underline-offset-4" href="/projects/">All projects</a>
+        <div class="hero-socials"><Socials /></div>
       </div>
-      <ul class="grid gap-4 sm:grid-cols-2">
-        {projects.slice(0, 4).map(project => (
-          <li class="rounded-lg border border-border bg-muted p-4 transition-colors hover:border-accent/70">
-            <h3 class="mb-2 text-lg font-semibold"><a class="text-accent underline-offset-4 hover:underline" href={project.link} target="_blank" rel="noreferrer">{project.title}</a></h3>
-            <p class="text-sm leading-6 text-foreground/80">{project.description}</p>
-          </li>
+      <aside class="hero-aside" aria-label="Areas of focus">
+        <p class="aside-label">Currently exploring</p>
+        <ul class="focus-list">
+          <li><span>01</span> Reverse engineering</li>
+          <li><span>02</span> Vulnerability research</li>
+          <li><span>03</span> Systems &amp; developer tools</li>
+          <li><span>04</span> Capture the flag</li>
+        </ul>
+        <a class="team-link" href="https://idktheflag.sh" target="_blank" rel="noreferrer">
+          <span class="team-dot"></span> Captain, idktheflag <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </section>
+
+    <section class="content-section" aria-labelledby="research-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / Writeups &amp; analysis</p>
+          <h2 id="research-heading">Research</h2>
+        </div>
+        <a href="/research/" class="section-more">All research <span aria-hidden="true">→</span></a>
+      </div>
+      {research.length ? (
+        <div class="entry-grid">
+          {research.map(({ data, id }) => (
+            <article class="entry-card research-card">
+              <div class="card-meta"><span>{data.type ?? "Research note"}</span><Datetime pubDatetime={data.pubDatetime} /></div>
+              <h3><a href={`/research/${id}/`}>{data.title}</a></h3>
+              <p>{data.description}</p>
+              <a class="card-arrow" href={`/research/${id}/`} aria-label={`Read ${data.title}`}>Read the research <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+      ) : <p class="empty-note">New research will appear here.</p>}
+    </section>
+
+    <section class="content-section" aria-labelledby="writing-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / Notes from the workbench</p>
+          <h2 id="writing-heading">Writing</h2>
+        </div>
+        <a href="/posts/" class="section-more">All posts <span aria-hidden="true">→</span></a>
+      </div>
+      {posts.length ? (
+        <div class="writing-list">
+          {posts.map(post => (
+            <article class="writing-row">
+              <div class="writing-date"><Datetime pubDatetime={post.data.pubDatetime} /></div>
+              <div class="writing-body">
+                <h3><a href={getPath(post.id, post.filePath)}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+              </div>
+              <a class="row-arrow" href={getPath(post.id, post.filePath)} aria-label={`Read ${post.data.title}`}>↗</a>
+            </article>
+          ))}
+        </div>
+      ) : <p class="empty-note">New posts will appear here.</p>}
+    </section>
+
+    <section class="content-section projects-section" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">03 / Things I build</p>
+          <h2 id="projects-heading">Selected projects</h2>
+        </div>
+        <a href="/projects/" class="section-more">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="project-grid">
+        {projects.slice(0, 4).map((project, index) => (
+          <article class="project-card">
+            <span class="project-number">0{index + 1}</span>
+            <h3><a href={project.link} target="_blank" rel="noreferrer">{project.title}<span aria-hidden="true"> ↗</span></a></h3>
+            <p>{project.description}</p>
+          </article>
         ))}
-      </ul>
+      </div>
+    </section>
+
+    <section class="closing-note">
+      <p class="section-kicker">Have something interesting?</p>
+      <h2>Let’s compare notes.</h2>
+      <p>I’m open to thoughtful conversations about security, systems, and research.</p>
+      <a class="primary-link" href="mailto:ian@mattas.net">Get in touch <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <Footer />
