@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111827"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#dbe3ff">IM</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff">
+  <g transform="translate(2.588 12) scale(.588235)">
+    <!-- I -->
+    <path d="M12 0H32L20 68H0Z"/>
+    <!-- M -->
+    <path d="M38 0H58L68 38L80 0H94L100 68H80L77 39L68 68H59L51 39L48 68H28Z"/>
+  </g>
+</svg>

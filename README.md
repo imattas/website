@@ -1,27 +1,28 @@
-# Ian Mattas — Personal Site
+# Ian Mattas Portfolio
 
-Personal portfolio, blog, and security research archive for Ian Mattas. This project replaces the previous site implementation with the codebase of [Project SEKAI's website](https://github.com/project-sekai-ctf/sekai.team), adapted with Ian's profile, writing, research, and projects.
+Personal portfolio and research site for Ian Mattas, built with AstroPaper.
 
 ## Development
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
-## GitHub Pages
+## Build
 
 ```sh
 npm run build
 ```
 
-Next.js is configured for static export. The build writes a complete static site to `out/`, and the GitHub Actions workflow deploys that folder to GitHub Pages. The custom domain is configured through `CNAME`.
+Posts and research notes live in `src/data/blog/` and `src/data/research/`. Draft entries stay out of the published site until their frontmatter `draft` value is set to `false`.
 
-## Content
+## Writing mathematical notation
 
-- Blog: `data/blog/`
-- Research: `data/research/`
-- Profile: `data/authors/ian.mdx`
-- Projects: `data/projects.ts`
+Blog posts and research notes support LaTeX-style math through KaTeX. Use single dollar signs for inline math, such as `$E = mc^2$`, and double dollar signs on their own lines for a centered equation:
 
-The template code is MIT-licensed. Ian's writing and research remain his own.
+$$
+Q = [d]G
+$$
+
+Common commands include `\alpha`, `\mathbb{F}`, `\sum`, `\sqrt{}`, `\frac{}{}`, `\times`, `\leq`, and `\in`. Ordinary Unicode symbols such as `λ`, `→`, `≤`, and `∑` can also be written directly in Markdown text. Math is rendered to HTML and MathML at build time, so readers do not need JavaScript to see equations.
