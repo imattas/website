@@ -1,0 +1,37 @@
+---
+const contributions = [
+  { name: "PHP", icon: "/icons/contributions/php.svg", url: "https://www.php.net/" },
+  { name: "Ruby", icon: "/icons/contributions/ruby.svg", url: "https://www.ruby-lang.org/en/" },
+  { name: "Ruby on Rails", icon: "/icons/contributions/rubyonrails.svg", url: "https://rubyonrails.org/" },
+  { name: "Redis", icon: "/icons/contributions/redis.svg", url: "https://redis.io/" },
+  { name: "cURL", icon: "/icons/contributions/curl.svg", url: "https://curl.se/" },
+  { name: "WordPress", icon: "/icons/contributions/wordpress.svg", url: "https://wordpress.org/" },
+  { name: "Astro", icon: "/icons/contributions/astro.svg", url: "https://astro.build/" },
+];
+
+---
+
+<ul class="flex list-none flex-wrap gap-3 p-0" aria-label="Projects contributed to">
+  {contributions.map(contribution => (
+    <li>
+      <a
+        href={contribution.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit the official ${contribution.name} website (opens in a new tab)`}
+        class="flex h-10 w-[170px] items-center gap-3 rounded-md border border-border bg-muted px-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+          <img
+            src={contribution.icon}
+            alt=""
+            aria-hidden="true"
+            class="mx-0 h-5 w-5 shrink-0 border-0 object-contain brightness-0 invert opacity-80"
+            loading="lazy"
+          />
+        </span>
+        <span class="leading-none">{contribution.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
