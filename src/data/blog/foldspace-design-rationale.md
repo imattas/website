@@ -1,209 +1,204 @@
 ---
 author: "Ian Mattas"
 pubDatetime: 2026-12-17
-title: "Foldspace Algebra: The Idea Behind the Design"
-description: "Why I started Foldspace, how its layered structures and coupled transformations work, and what I hope to discover about the mathematics behind public-key cryptography."
+title: "Foldspace Algebra: Reconfiguration Under Coupled Constraints"
+description: "A finite relational model of constrained rewriting, with a connectivity criterion for linear binary constraints and questions about bounded-support reconfiguration."
 draft: false
 tags:
   - cryptography
   - mathematics
-  - post-quantum
+  - graph theory
   - foldspace
 ---
 
-**Technical research note | Genesis v0.1 | December 2026**
+*Research note — Genesis v0.1. I'll assume familiarity with elementary graph theory, linear algebra over finite fields, and group actions.*
 
-## Abstract
+I started looking into ECC after the recent [discussions around AI and P-256](/posts/ai-ecc-p256-panic). Eventually I became more interested in the mathematics than in designing another cryptographic algorithm. Foldspace is the working name for a framework I'm using to investigate constrained structural transformations. In this post I want to explain one particular question behind the design: how much simultaneous change is required to move between valid configurations?
 
-Foldspace Algebra (FSA) is an experimental mathematical framework based on layered structures and the transformations that can be applied to them. The main idea is to see what happens when different layers of a structure have their own relationships and are constrained by one another. Specifically, how does changing the way layers interact change what is possible across the entire structure?
+This is closely related to existing work on reconfiguration, not a claim to have discovered a new mathematical discipline. Naomi Nishimura's [Introduction to Reconfiguration](https://doi.org/10.3390/a11040052) is a good starting point for the underlying subject.
 
-The project originally came from an interest in developing a new type of asymmetric cryptography, but I wanted to explore the mathematics behind it first instead of just designing another encryption algorithm. This paper explains how Foldspace is defined, why we chose this design, what makes it interesting, and what still needs to be researched.
+## 1. Objects and admissible transformations
 
-## 1. Where the idea came from
-
-### 1.1 Why start with the math?
-
-I started getting more into elliptic curve cryptography (ECC) after seeing the AI-related work and discussions around 256-bit ECC, which I wrote about in [AI, ECC, and the P-256 Panic](/posts/ai-ecc-p256-panic). This got me interested in how ECC, particularly curves like P-256, actually works and why the mathematics behind it is considered so difficult. From there, I started looking into other public-key cryptographic systems, including RSA and post-quantum cryptography. What interested me the most was the mathematical problem behind each algorithm. The algorithm itself is only part of the system; the underlying mathematics is what gives it its intended security properties.
-
-This made me wonder whether it would be possible to develop a different mathematical framework that could eventually have its own applications in cryptography.
-
-Instead of starting with how encryption, decryption, or signatures would work, I wanted to start with the actual mathematics. Is there an interesting problem here in the first place? Can we precisely define it? Can we prove anything about it?
-
-If the answer turns out to be no, designing an entire cryptosystem around it would not make much sense. The math needs to come first.
-
-### 1.2 Why structures instead of just numbers?
-
-The idea behind Foldspace is to work with entire structures and the relationships between their components. Rather than treating a structure as just another number or vector, we explicitly represent what is connected to what, which layer it belongs to, and how it is allowed to change.
-
-Graphs seemed like a good starting point because we already have a lot of mathematics and algorithms for working with them. They're also fairly easy to represent and experiment with.
-
-However, I wanted to be able to investigate several different structures together, especially situations where a change that is valid in one structure might not be valid across the entire system. This is why we introduced layers and constraints between those layers.
-
-The layers aren't there just to make the math more complicated. They're there so we can actually change how different parts of a system interact and see what happens.
-
-### 1.3 Why this design instead of the alternatives?
-
-| Alternative | Why we chose a different starting point |
-|---|---|
-| Numbers or matrices | They can represent relationships, but I wanted those relationships to be explicit in the object itself. |
-| Single-layer graphs | Layers give us a direct way to represent separate subsystems and study how they interact. |
-| Hypergraphs | They allow more general relationships, but pairwise typed edges keep the first version simpler. |
-| Reversible operations only | Some transformations are only valid in certain states. We shouldn't force them all to be reversible. |
-| Unconstrained graph rewriting | Explicit constraints let us study how restrictions change the behavior of the system. |
-| Continuous geometry | Finite objects are easier to enumerate exactly, test, and formally reason about during early development. |
-
-This doesn't mean any of these alternatives are worse. In fact, several of them could be useful for analyzing Foldspace or extending it later. These are design trade-offs, not results from a benchmark.
-
-### 1.4 The main idea
-
-The most interesting part to me is the possibility that the behavior of an entire system could be significantly different from the behavior of each of its components individually.
-
-To investigate that, we separated the design into three parts:
-
-- **Representation:** What does the structure consist of?
-- **Admissibility:** Which configurations are considered valid?
-- **Dynamics:** What operations are we allowed to perform?
-
-The point of separating these is that we can change one part without having to redesign everything else. For example, we could take the exact same structure and transformation rules, change its constraints, and compare how the resulting state spaces differ.
-
-That's the main direction of the research. We still need to establish whether it leads to anything mathematically new.
-
-## 2. What exactly is a Fold?
-
-A Fold is the fundamental object in Foldspace. For a finite signature Σ = (T, A, B), we define it as
+Fix a finite signature $\Sigma=(T,A,B)$ of relationship types, site labels, and relationship labels. A Fold is a tuple
 
 $$
 F=(V,L,U,E,a,b),
 $$
 
-where:
-
-- V is a finite set of vertex identities.
-- L is a finite set of layer identities.
-- U ⊆ V × L is the set of occupied sites.
-- E ⊆ U × T × U is the set of directed, typed relationships.
-- a: U → A assigns labels to sites.
-- b: E → B assigns labels to relationships.
-
-The reason we separate vertex identities from occupied sites is that a vertex doesn't necessarily have to exist in every layer. This allows both uniform and nonuniform structures without needing two separate mathematical definitions.
-
-Relationships can exist within a layer or between different layers. A relationship can also have a type and a label, so we aren't limited to a graph where every connection means the same thing.
-
-We then have a predicate C(F) that determines whether a Fold is valid for a particular family. The predicate isn't part of the Fold itself. This was intentional: I want to be able to take the same Fold and study it under completely different sets of constraints.
-
-## 3. How transformations work
-
-For a given family of valid Folds, let S be its state space. A transformation r is defined as a partial function:
+where $V$ and $L$ are finite sets of vertex and layer identities, respectively,
 
 $$
-r:S\rightharpoonup S.
+U\subseteq V\times L,\qquad E\subseteq U\times T\times U,
 $$
 
-Why a partial function? Because not every transformation should work on every possible state. An operation is only defined when its preconditions are satisfied and the resulting state is still valid.
-
-For example, a rule might relocate an edge, change a label, or modify multiple layers at once. If the resulting Fold violates a constraint, that transition is not allowed.
-
-We call a sequence of transformations a **Fold Word**. Given w = (r₁, …, rₖ), its evaluation is
+and $a:U\to A$, $b:E\to B$ are total label maps. For a fixed choice of $V,L,\Sigma$, let $\mathcal F$ denote the finite set of such objects. A family is specified by a predicate $C$ and has admissible state set
 
 $$
-\Phi_w(F)=r_k\circ\cdots\circ r_1(F).
+S=\{F\in\mathcal F:C(F)\}.
 $$
 
-Each intermediate state must be valid for the sequence to be defined. An empty word leaves the Fold unchanged.
+The distinction between $\mathcal F$ and $S$ matters: I want to vary the constraints without changing the representation of the underlying objects.
 
-One of the more important design decisions was allowing coupled transformations to happen atomically. Instead of making a change to one layer and then another, the rule checks the component preconditions on the original state and applies compatible changes together.
-
-This matters because making two changes simultaneously can be valid even if making either change individually isn't.
-
-Not every transformation is necessarily reversible. We can use group actions when the transformations are total and reversible, but we don't assume every system has that property.
-
-## 4. Coupled transformation geometry
-
-There are essentially two different graphs involved here. There is the graph representing the relationships within a Fold, and there is a larger graph representing all valid Folds and the transitions between them.
-
-We describe the transformation system using S (valid states), R (permitted rule instances), and c (transition costs). Each valid Fold is a vertex in the larger graph. Each permitted transformation is an edge.
-
-Here's a really simple example of why coupling matters.
-
-Imagine two layers with two fixed vertices in each layer. Each layer has one directed edge between its vertices. The edge can face one of two directions, which we'll represent as 0 or 1.
-
-Let the orientations of the two layers be x and y.
-
-| Configuration | Valid states | Connected components | Diameter |
-|---|---|---:|---:|
-| Independent layers | 00, 01, 10, 11 | 1 | 2 |
-| Require x = y; individual flips only | 00, 11 | 2 | Disconnected |
-| Require x = y; simultaneous flip allowed | 00, 11 | 1 | 1 |
-
-Without the constraint, we can get from any state to another by reversing edges individually. Once we require x = y, we can no longer change either layer by itself:
-
-```text
-00 -> 10 -> 11
-      invalid
-
-00 -------> 11
-  coupled flip
-```
-
-The only way to move directly between these states using flips is to change both layers together.
-
-This is obviously a very small example, but it demonstrates what I want to investigate on a much larger scale. When can local changes produce global changes? When do constraints disconnect a system? When can a path in one layer be extended to a valid path through the entire system? How many layers have to change together?
-
-## 5. Invariants, distance and computational complexity
-
-An invariant is a function I for which
+A rewrite consists of a precondition $P_r$ and an update $u_r$. Restricting the update to admissible inputs and outputs gives a partial endomorphism $r:S\rightharpoonup S$, with
 
 $$
-I(r(F))=I(F)
+\operatorname{dom}(r)=\{F\in S:P_r(F),\ u_r(F)\in S\}.
 $$
 
-for every admissible application of the specified rules.
-
-For example, relocating an edge preserves the total number of edges, but adding an edge doesn't. This is why we have to specify which transformations an invariant applies to rather than just calling it an invariant of Foldspace in general.
-
-We can also define a distance between two Folds as the minimum total cost of a valid transformation sequence connecting them. Costs are nonnegative, and the distance is infinity if no valid sequence exists. The distance doesn't necessarily have to be symmetric; that depends on reversibility and the costs.
-
-Another interesting property is the number of possible configurations. Let N = |V||L| be the number of available sites, k the number of occupied sites, t the number of relationship types, α the number of site labels, and β the number of relationship labels. In the unconstrained model, the number of labeled Folds is
+For a finite set of instantiated rules $R$, the directed reconfiguration graph $\Gamma(S,R)$ has vertex set $S$ and an edge $F\to r(F)$ for every defined rule application. A word $w=(r_1,\dots,r_m)$ evaluates by partial composition,
 
 $$
-\binom{N}{k}\alpha^k(1+\beta)^{tk^2}.
+\Phi_w=r_m\circ\cdots\circ r_1.
 $$
 
-We choose k occupied sites, assign their labels, and then either leave each possible typed directed edge absent or assign it one of β labels. This count allows self-loops and assumes no additional constraints.
+The empty word is the identity. There is no reason to assume the rules generate a group: partial maps may have proper domains, and maps need not be injective. Group actions are available in the special case of total reversible transformations.
 
-That number can get extremely large, but the important thing is that a large state space does not automatically mean a hard mathematical problem. There might be a much more efficient way to solve the problem than going through possible states.
+What I'm interested in is not the complexity of a single Fold taken in isolation, but the structure of $\Gamma(S,R)$ and how it changes as we vary $C$ and $R$.
 
-This is why we'll investigate reachability, canonicalization, transformation distance, path lifting, and their computational complexity separately. We need to actually establish what is difficult, under which assumptions, and why.
+## 2. Coupling and bounded-support moves
 
-## 6. Why the implementation is split up
+To make this question more concrete, restrict attention to a family with no interlayer edges and with fixed identities. Suppose the admissible configurations before coupling can be expressed as a product
 
-I don't want the implementation to define the mathematics. It should be the other way around.
+$$
+X=X_1\times\cdots\times X_n,
+$$
 
-The plan is to use Python and SageMath for the reference model and experiments, Lean 4 and Mathlib for formal definitions and proofs, and Rust for a faster computational engine.
+where each $X_i$ has an undirected local transition graph $G_i$. The product here is a special case of the Fold model, not a representation asserted for all Folds.
 
-Python allows us to investigate small examples and check whether our definitions actually behave the way we expect. Lean gives us a way to check general mathematical proofs. Rust allows us to scale computations without having to change the meaning of the underlying model. The Rust engine must agree with the reference implementation using shared test cases and differential tests.
+For $x,y\in X$, define the support of their change as
 
-We also need deterministic serialization and reproducible experiments. If an experiment takes too long, we can't just say that a particular state is unreachable. We have to distinguish an incomplete search from a proven result.
+$$
+\operatorname{supp}(x,y)=\{i:x_i\ne y_i\}.
+$$
 
-FoldScript and Foldspace Studio are planned tools for describing and visualizing these experiments. Neither changes the mathematics itself.
+Choose a constraint $S\subseteq X$. Define the graph $\Gamma_k(S)$ on $S$ by joining distinct $x,y$ whenever
 
-## 7. Potential cryptographic applications
+$$
+|\operatorname{supp}(x,y)|\le k
+$$
 
-Eventually, I would like to see whether Foldspace provides a useful mathematical foundation for asymmetric cryptography.
+and, for every $i$ in the support, $x_i$ and $y_i$ are adjacent in $G_i$. A move may therefore change at most $k$ layers simultaneously, subject to the local adjacency rules and the global endpoint constraint. Intermediate configurations inside a simultaneous update need not belong to $S$.
 
-The important question is whether there is a properly defined problem that gives legitimate users a computational advantage while remaining difficult for others to solve, over a clearly specified distribution of instances.
+For $k=1$, this is the induced subgraph of the Cartesian product of the $G_i$ on $S$. Increasing $k$ adds edges but never removes any.
 
-We haven't established that yet. We also haven't established that Foldspace is quantum resistant or that any proposed construction would be secure. This is exactly why we're developing the math before committing to a public-key algorithm.
+For a nonempty $S$, define its connectivity threshold to be
 
-If it turns out that there is no useful cryptographic application, that doesn't necessarily mean the research failed. We could still find interesting mathematical results about coupled structures and their transformations.
+$$
+\kappa(S)=\min\{k\in\{0,\ldots,n\}:\Gamma_k(S)
+\text{ is connected}\},
+$$
 
-## 8. Conclusion
+with $\kappa(S)=\infty$ if no such $k$ exists. In particular, $\Gamma_0(S)$ has no edges and a one-element state space has threshold zero.
 
-The main reason I wanted to design Foldspace this way was to investigate the interaction between structures, rather than only the structures themselves.
+Even if every $G_i$ is connected, $\Gamma_1(S)$ need not be connected. Further, it is possible for $\kappa(S)$ to be infinite when the restricted local adjacency rules prevent movement even with all layers available.
 
-By separating the objects, constraints, and transformations, we can look at what changes when layers become dependent on each other. We can run experiments, formulate conjectures, look for counterexamples, and attempt to formally prove the results.
+A useful place to start is the case $G_i=K_2$. Then $\Gamma_k(S)$ is simply the graph on $S\subseteq\mathbb F_2^n$ with edges between distinct points of Hamming distance at most $k$.
 
-Foldspace has significant overlap with existing mathematics, particularly graph rewriting, layered graphs, and reconfiguration theory. Whether we can find something that goes beyond those existing fields is still an open research question.
+## 3. A linear case we can characterize exactly
 
-The goal isn't just to make a complicated encryption algorithm. I want to understand the mathematics first, see what properties we can actually establish, and then determine whether there is a good reason to build cryptography around it.
+Let $H$ be an $m\times n$ matrix over $\mathbb F_2$. Fix $b\in\operatorname{im}H$ and impose the affine constraint
 
+$$
+S_b=\{x\in\mathbb F_2^n:Hx=b\}.
+$$
+
+Write $K=\ker H$. For each $k$, define
+
+$$
+D_k=\{d\in K:0<\operatorname{wt}(d)\le k\},\qquad
+W_k=\operatorname{span}_{\mathbb F_2}(D_k).
+$$
+
+The point is that if we move from $x$ to $x+d$, the constraint is preserved precisely when $Hd=0$. Thus the admissible differences depend only on $H$, not on the starting configuration.
+
+**Proposition.** The connected component of $x\in S_b$ in $\Gamma_k(S_b)$ is the coset $x+W_k$. Consequently,
+
+$$
+\#\pi_0(\Gamma_k(S_b))=2^{\dim K-\dim W_k},
+$$
+
+and $\kappa(S_b)$ is the least $k$ for which $W_k=K$.
+
+**Proof.** Any walk from $x$ consists of additions of elements of $D_k$. Its endpoint has the form $x+\sum_j d_j$ and therefore lies in $x+W_k$. Conversely, every $w\in W_k$ is a sum of elements of $D_k$. Adding these elements successively stays within $S_b$, since each belongs to $\ker H$, and each step changes at most $k$ coordinates. Thus $x+w$ is reachable from $x$. Every nonempty affine fiber $S_b$ is a coset of $K$, so its components are indexed by the cosets of $W_k$ in $K$. The component count and threshold follow. $\square$
+
+Equivalently, after choosing an origin in $S_b$, the graph is a Cayley graph of the additive group of $K$ with generating set $D_k$. This is an elementary application of linear algebra and Cayley graphs, not a new theorem about codes.
+
+There is also a direct description of the threshold in terms of bases. When $K\ne 0$,
+
+$$
+\kappa(S_b)=\min_{\mathcal B}
+\max_{v\in\mathcal B}\operatorname{wt}(v),
+$$
+
+where $\mathcal B$ ranges over the bases of $K$. Indeed, a spanning subset of vectors of weight at most $k$ contains a basis, and any such basis already spans $K$.
+
+This is different from the minimum distance of the code $K$. The minimum distance tells us when a nontrivial move first becomes possible; the threshold tells us when those moves suffice to connect the entire fiber.
+
+## 4. An example: the binary Hamming code
+
+The [binary Hamming code](https://www-users.cse.umn.edu/~reiner/Classes/Math5251_12_LinearEncodingDecoding.pdf) gives a small example that is useful for checking the definitions. Take the parity-check matrix
+
+$$
+H=
+\begin{pmatrix}
+0&0&0&1&1&1&1\\
+0&1&1&0&0&1&1\\
+1&0&1&0&1&0&1
+\end{pmatrix}.
+$$
+
+Its columns are the seven nonzero elements of $\mathbb F_2^3$, in binary numerical order. Since the rank is three, $\dim\ker H=4$ and there are sixteen admissible configurations in $S_0$.
+
+No nonzero vector of weight one or two belongs to the kernel: no column is zero, and no two columns are equal. Thus $\Gamma_1(S_0)$ and $\Gamma_2(S_0)$ both consist of sixteen isolated vertices.
+
+Let $e_i$ denote the $i$-th coordinate vector. Consider the four vectors
+
+$$
+\begin{aligned}
+v_1&=e_1+e_2+e_3,\\
+v_2&=e_1+e_4+e_5,\\
+v_3&=e_2+e_4+e_6,\\
+v_4&=e_3+e_4+e_7.
+\end{aligned}
+$$
+
+Each belongs to $\ker H$, because the corresponding three columns sum to zero. They are independent: coordinates five, six, and seven force the coefficients of $v_2,v_3,v_4$ to vanish in any linear dependence, after which the coefficient of $v_1$ must vanish as well.
+
+We now have four independent kernel vectors of weight three. Therefore $W_3=K$ and $\kappa(S_0)=3$.
+
+An exhaustive computational check of all $2^7$ binary configurations and reachability using the eligible differences gives the following results. The results agree with the proof:
+
+| Maximum support $k$ | Nonzero admissible differences | Component count |
+| --- | ---: | ---: |
+| 1 | 0 | 16 |
+| 2 | 0 | 16 |
+| 3 | 7 | 1 |
+
+The interesting distinction is between the size of the valid state set and the geometry imposed by our moves. The constraint does not change between the three rows; only the permitted support changes.
+
+As another example, consider the code $K$ spanned by $(1,1,0,0,0)$ and $(0,0,1,1,1)$. Its minimum nonzero weight is two, but the weight-two vectors span only a one-dimensional subspace. The connectivity threshold is three. So knowing the minimum distance is not enough to determine connectivity.
+
+## 5. Where the linear argument stops working
+
+The proof above relies on translation invariance. For nonlinear constraints or local graphs other than $K_2$, the permitted differences from one state need not be permitted from another. The coset characterization then no longer follows.
+
+There are several questions I'd like to investigate in those more general settings:
+
+- **Path lifting.** Given a projection onto some subset of coordinates, when can a walk in the projected graph be lifted to a walk in the constrained graph starting at a specified preimage?
+- **Connectivity thresholds.** Which properties of a constraint family determine or bound $\kappa(S)$? Can the threshold be computed efficiently from a succinct representation of the constraints?
+- **Invariants.** Which functions remain constant along all bounded-support transitions, and when does a collection of invariants characterize entire connected components?
+- **Distances.** Can we relate shortest paths in the constrained graph to distances in the individual layer graphs, or bound the distortion introduced by coupling?
+
+These questions need to be investigated in the context of existing reconfiguration theory, coding theory, constraint satisfaction, and graph products. I don't want to rename a known result and call that a discovery. The linear examples above provide a baseline against which more general cases can be compared.
+
+## 6. Why this model?
+
+I chose finite relational objects because their representation, constraints, and transformation rules can be varied independently. The finite setting also lets me enumerate small examples exactly, search for counterexamples, and compare the computational model against formal definitions.
+
+The current plan is to use Python and SageMath for exact experiments, Lean 4 for formal proofs, and Rust for larger computational searches. I want the formal semantics to determine the implementation, not the other way around.
+
+The motivation is still public-key cryptography, but there isn't a cryptosystem specified here. Neither the size of the state space nor the difficulty of a particular search provides a cryptographic security argument. Even the linear example illustrates that strong algebraic structure can replace an apparently large reachability search with a simple spanning argument.
+
+For now I'm interested in the mathematics of the reconfiguration problems themselves. If we can find useful results outside the cases already understood, there may be something worth developing further. If not, that's a result too.
+
+The repository is private while I work on the initial definitions and proofs. Feedback on the formulation, particularly pointers to relevant existing results, is welcome.
