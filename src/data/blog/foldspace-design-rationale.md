@@ -207,6 +207,3 @@ Foldspace has significant overlap with existing mathematics, particularly graph 
 
 The goal isn't just to make a complicated encryption algorithm. I want to understand the mathematics first, see what properties we can actually establish, and then determine whether there is a good reason to build cryptography around it.
 
-## Primary specification
-
-[1] *Foldspace Algebra — DESIGN.md*, Genesis v0.1, §§ 1–6, 7–14, 23. Internal project specification. This note covers the proposed design and its motivation, not a completed literature review or verified experimental results.
